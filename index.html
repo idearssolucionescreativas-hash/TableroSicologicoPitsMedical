@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PITS Medical — Tablero de Psicología del Consumidor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#3776B8;
+  --azul-dark:#265685;
+  --azul-light:#5B93CC;
+  --azul-glow:rgba(55,118,184,0.35);
+  --rojo:#DC2229;
+  --rojo-dark:#A81A20;
+  --rojo-glow:rgba(220,34,41,0.35);
+  --blanco:#FFFFFF;
+  --negro:#000000;
+  --bg-0:#080B10;
+  --bg-1:#0D131C;
+  --bg-2:#121A26;
+  --panel:rgba(255,255,255,0.04);
+  --panel-border:rgba(255,255,255,0.10);
+  --texto:#E9EEF4;
+  --texto-sec:#A9B6C6;
+  --texto-tenue:#7C8A9C;
+  --success:#3BAA6E;
+  --gold:#D9A648;
+  --font-h:'Montserrat', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  --font-b:'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  --radius:1rem;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%; scroll-behavior:auto;}
+
+body{
+  margin:0;
+  background:var(--bg-0);
+  color:var(--texto);
+  font-family:var(--font-b);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  overflow:hidden;
+  height:100vh;
+  height:100dvh;
+}
+
+h1,h2,h3,h4{font-family:var(--font-h); margin:0; color:#fff;}
+p{margin:0 0 0.9rem; color:var(--texto-sec);}
+a{color:var(--azul-light);}
+::selection{background:var(--azul); color:#fff;}
+
+/* ============ APP SHELL ============ */
+.app{
+  display:flex;
+  height:100vh;
+  height:100dvh;
+  width:100%;
+}
+
+/* ============ SIDEBAR ============ */
+#sidebar{
+  width:300px;
+  min-width:300px;
+  background:linear-gradient(180deg, var(--bg-1) 0%, #0A0E14 100%);
+  border-right:1px solid var(--panel-border);
+  padding:1.6rem 1.2rem;
+  padding-top:max(1.6rem, env(safe-area-inset-top));
+  padding-left:max(1.2rem, env(safe-area-inset-left));
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  transition:transform 0.3s ease;
+  z-index:60;
+}
+
+.sidebar-logo{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  margin-bottom:0.3rem;
+}
+
+.sidebar-logo .mark{
+  width:2.4rem; height:2.4rem;
+  border-radius:0.6rem;
+  background:linear-gradient(135deg, var(--azul) 0%, var(--azul-dark) 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-h); font-weight:800; color:#fff; font-size:0.95rem;
+  flex-shrink:0;
+  box-shadow:0 4px 14px -4px var(--azul-glow);
+}
+
+.sidebar-logo .name{
+  font-family:var(--font-h);
+  font-weight:800;
+  font-size:1.05rem;
+  letter-spacing:0.01em;
+  color:#fff;
+  line-height:1.15;
+}
+.sidebar-logo .name span{color:var(--rojo);}
+
+.sidebar-tag{
+  font-size:0.7rem;
+  color:var(--texto-tenue);
+  margin:0.5rem 0 1.5rem;
+  padding-bottom:1.3rem;
+  border-bottom:1px solid var(--panel-border);
+  letter-spacing:0.02em;
+}
+
+nav.navlist{display:flex; flex-direction:column; gap:0.15rem;}
+
+.nav-group-label{
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:0.09em;
+  text-transform:uppercase;
+  color:var(--texto-tenue);
+  margin:1.05rem 0 0.4rem;
+  padding:0 0.7rem;
+}
+.nav-group-label:first-child{margin-top:0;}
+
+.navlink{
+  display:flex;
+  align-items:center;
+  gap:0.65rem;
+  padding:0.55rem 0.7rem;
+  border-radius:0.6rem;
+  font-size:0.83rem;
+  font-weight:500;
+  color:var(--texto-sec);
+  cursor:pointer;
+  border:1px solid transparent;
+  user-select:none;
+  transition:background 0.15s ease, color 0.15s ease;
+}
+
+.navlink .n{
+  font-family:var(--font-h);
+  font-weight:700;
+  font-size:0.68rem;
+  color:var(--texto-tenue);
+  min-width:1.3rem;
+}
+
+.navlink:hover{background:var(--panel); color:#fff;}
+
+.navlink.active{
+  background:rgba(55,118,184,0.16);
+  border-color:rgba(55,118,184,0.4);
+  color:#fff;
+}
+.navlink.active .n{color:var(--azul-light);}
+
+#menuToggle{
+  display:none;
+  position:fixed;
+  top:max(1rem, env(safe-area-inset-top));
+  right:max(1rem, env(safe-area-inset-right));
+  z-index:80;
+  width:2.7rem; height:2.7rem;
+  border-radius:0.7rem;
+  background:var(--azul);
+  border:none;
+  -webkit-appearance:none;
+  appearance:none;
+  color:#fff;
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(0,0,0,0.5);
+}
+
+#overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:55;
+}
+
+/* ============ MAIN ============ */
+#main{
+  flex:1;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  height:100%;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(55,118,184,0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(220,34,41,0.08), transparent 55%),
+    var(--bg-0);
+  scroll-behavior:smooth;
+}
+
+.content{
+  max-width:62rem;
+  margin:0 auto;
+  padding:2.4rem 2.6rem 6rem;
+  padding-top:max(2.4rem, env(safe-area-inset-top));
+}
+
+section.block{
+  padding-top:1.4rem;
+  margin-bottom:3.2rem;
+  scroll-margin-top:1.5rem;
+  animation:fadeInUp 0.5s ease both;
+}
+@keyframes fadeInUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+.eyebrow{
+  display:flex; align-items:center; gap:0.5rem;
+  font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--azul-light); margin-bottom:0.6rem;
+}
+.eyebrow::before{content:""; width:1.3rem; height:2px; background:var(--rojo); display:inline-block;}
+
+h2.h-title{font-size:clamp(1.5rem,3vw,2rem); font-weight:800; margin-bottom:0.9rem; letter-spacing:-0.01em;}
+h3.h-sub{font-size:1.15rem; font-weight:700; color:#fff; margin:1.6rem 0 0.7rem;}
+
+/* ============ HEADER META CHIPS ============ */
+.header-hero{
+  display:flex; flex-wrap:wrap; gap:0.5rem; margin:1.1rem 0 1.6rem;
+}
+.chip{
+  background:var(--panel); border:1px solid var(--panel-border);
+  padding:0.4rem 0.85rem; border-radius:999px;
+  font-size:0.72rem; color:var(--texto-sec); font-weight:500;
+  white-space:nowrap;
+}
+.chip b{color:#fff;}
+
+/* ============ INFO CARD / CALLOUT ============ */
+.info-card{
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--panel-border);
+  border-radius:var(--radius);
+  padding:1.3rem 1.4rem;
+  margin:1rem 0;
+}
+
+.callout-box{
+  border-radius:var(--radius);
+  padding:1.1rem 1.3rem;
+  margin:1.2rem 0;
+  border-left:3px solid var(--azul);
+  background:rgba(55,118,184,0.08);
+  font-size:0.9rem;
+  color:var(--texto-sec);
+}
+.callout-box.gold{border-left-color:var(--gold); background:rgba(217,166,72,0.08);}
+.callout-box.warn{border-left-color:var(--rojo); background:rgba(220,34,41,0.08);}
+.callout-box.success{border-left-color:var(--success); background:rgba(59,170,110,0.08);}
+.callout-box strong{color:#fff;}
+.callout-box .label{
+  display:block; font-family:var(--font-h); font-weight:700; font-size:0.68rem;
+  letter-spacing:0.08em; text-transform:uppercase; color:var(--azul-light); margin-bottom:0.4rem;
+}
+.callout-box.gold .label{color:var(--gold);}
+.callout-box.warn .label{color:#ff8a8f;}
+.callout-box.success .label{color:#6fd39a;}
+
+/* ============ TABLES ============ */
+.table-container{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:1.2rem 0;
+  border-radius:0.8rem;
+  border:1px solid var(--panel-border);
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:540px;
+  font-size:0.82rem;
+}
+thead th{
+  background:rgba(55,118,184,0.18);
+  color:#fff;
+  font-family:var(--font-h);
+  font-weight:700;
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  text-align:left;
+  padding:0.75rem 0.9rem;
+  white-space:nowrap;
+}
+tbody td{
+  padding:0.75rem 0.9rem;
+  border-top:1px solid var(--panel-border);
+  color:var(--texto-sec);
+  vertical-align:top;
+}
+tbody tr:nth-child(even){background:rgba(255,255,255,0.02);}
+tbody td strong, tbody td b{color:#fff;}
+
+/* ============ FUNNEL ============ */
+.funnel-wrap{display:flex; flex-direction:column; gap:1rem; margin:1.2rem 0;}
+.funnel-block{
+  border-radius:var(--radius);
+  padding:1.3rem 1.4rem;
+  border:1px solid var(--panel-border);
+  position:relative;
+  overflow:hidden;
+}
+.funnel-block::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px;}
+.funnel-block.tofu{background:rgba(59,170,110,0.07);}
+.funnel-block.tofu::before{background:var(--success);}
+.funnel-block.mofu{background:rgba(217,166,72,0.07);}
+.funnel-block.mofu::before{background:var(--gold);}
+.funnel-block.bofu{background:rgba(220,34,41,0.07);}
+.funnel-block.bofu::before{background:var(--rojo);}
+.funnel-head{display:flex; align-items:center; gap:0.6rem; margin-bottom:0.5rem;}
+.funnel-tag{
+  font-family:var(--font-h); font-weight:800; font-size:0.72rem; letter-spacing:0.05em;
+  padding:0.25rem 0.6rem; border-radius:0.4rem; color:#fff;
+}
+.funnel-block.tofu .funnel-tag{background:var(--success);}
+.funnel-block.mofu .funnel-tag{background:var(--gold); color:#2b2005;}
+.funnel-block.bofu .funnel-tag{background:var(--rojo);}
+.funnel-block h4{font-size:1rem; color:#fff;}
+
+/* ============ AWARENESS STEPS ============ */
+.awareness-step{
+  display:flex; gap:1.1rem;
+  background:var(--panel); border:1px solid var(--panel-border);
+  border-radius:var(--radius); padding:1.2rem 1.3rem; margin-bottom:0.9rem;
+}
+.awareness-step .num{
+  font-family:var(--font-h); font-weight:800; font-size:1.8rem;
+  color:transparent; -webkit-text-stroke:1.6px var(--azul-light);
+  min-width:2.6rem; line-height:1;
+}
+.awareness-step .state{
+  display:inline-block; font-size:0.66rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.05em; color:var(--gold); margin-bottom:0.3rem;
+}
+.awareness-step h4{font-size:1rem; margin-bottom:0.4rem; color:#fff;}
+.awareness-step .eff-content{
+  margin-top:0.6rem; font-size:0.82rem; padding:0.7rem 0.85rem;
+  background:rgba(255,255,255,0.03); border-radius:0.6rem; border:1px solid var(--panel-border);
+  color:var(--texto-sec);
+}
+.awareness-step .eff-content b{color:var(--azul-light);}
+
+/* ============ FLIP CARDS (SESGOS) ============ */
+.flip-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin:1.4rem 0;
+}
+.card-wrapper{
+  perspective:1600px; height:22rem; cursor:pointer;
+}
+.card-wrapper .flip-inner{
+  position:relative; width:100%; height:100%;
+  transition:transform 0.6s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+.card-wrapper.is-flipped .flip-inner{transform:rotateY(180deg);}
+.card-face{
+  position:absolute; inset:0;
+  border-radius:0.9rem;
+  padding:1.1rem;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  display:flex; flex-direction:column;
+  border:1px solid var(--panel-border);
+}
+.card-front{
+  background:linear-gradient(150deg, rgba(55,118,184,0.18), rgba(18,26,38,0.6));
+  align-items:center; justify-content:center; text-align:center; gap:0.6rem;
+}
+.card-front .ico{font-size:2.1rem;}
+.card-front .t{font-family:var(--font-h); font-weight:700; font-size:0.92rem; color:#fff;}
+.card-front .hint{font-size:0.66rem; color:var(--texto-tenue); margin-top:0.3rem;}
+.card-back{
+  background:linear-gradient(160deg, #16324D 0%, #0B0D0F 100%);
+  transform:rotateY(180deg);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.card-back .t{font-family:var(--font-h); font-weight:700; font-size:0.86rem; color:var(--gold); margin-bottom:0.4rem;}
+.card-back p{font-size:0.76rem; color:#DCE4EC; margin-bottom:0.6rem;}
+.card-back .ex-label{
+  font-family:var(--font-h); font-weight:700; font-size:0.62rem; text-transform:uppercase;
+  letter-spacing:0.07em; color:#7C8A9C; margin:0.6rem 0 0.4rem;
+}
+.card-back .ex-item{
+  font-size:0.74rem; color:#DCE4EC; background:rgba(59,170,110,0.09);
+  padding:0.55rem 0.65rem; border-radius:0.5rem; border-left:2px solid var(--success);
+  margin-bottom:0.5rem;
+}
+.card-back .ex-item .fmt{
+  display:block; font-family:var(--font-h); font-weight:700; font-size:0.6rem;
+  text-transform:uppercase; letter-spacing:0.06em; color:#6fd39a; margin-bottom:0.22rem;
+}
+.card-back .ex-item .cp{color:#DCE4EC; font-style:italic;}
+
+/* ============ ERRORES GRID ============ */
+.errores-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.2rem 0;}
+.error-card{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:var(--radius); padding:1.1rem 1.2rem;
+}
+.error-card .err-num{
+  font-family:var(--font-h); font-weight:800; color:var(--rojo); font-size:0.68rem;
+  letter-spacing:0.05em; text-transform:uppercase; margin-bottom:0.35rem;
+}
+.error-card h4{font-size:0.92rem; color:#fff; margin-bottom:0.5rem;}
+.error-card .fix{
+  margin-top:0.6rem; padding-top:0.6rem; border-top:1px solid var(--panel-border);
+  font-size:0.8rem; color:#9FD3B0;
+}
+.error-card .fix b{color:var(--success);}
+
+/* ============ CHECKLIST ============ */
+.checklist{list-style:none; margin:1rem 0; padding:0; display:flex; flex-direction:column; gap:0.55rem;}
+.checklist li{
+  display:flex; gap:0.6rem; font-size:0.88rem; color:var(--texto-sec);
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:0.6rem; padding:0.65rem 0.85rem;
+}
+.checklist li::before{content:"☐"; color:var(--azul-light); font-size:1rem; line-height:1.3;}
+
+/* ============ PERSONA CARDS ============ */
+.persona-card{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:var(--radius);
+  padding:1.2rem 1.3rem; margin-bottom:1rem;
+}
+.persona-card .p-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;}
+.persona-card h4{font-size:1rem; color:#fff;}
+.persona-card .p-badge{
+  font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+  background:rgba(220,34,41,0.16); color:#ff8a8f; padding:0.28rem 0.6rem; border-radius:999px; border:1px solid rgba(220,34,41,0.35);
+}
+.persona-card .p-meta{font-size:0.76rem; color:var(--texto-tenue); margin-bottom:0.6rem;}
+
+/* ============ STEP FLOW (INTEGRANDO TODO) ============ */
+.flow-steps{display:flex; flex-direction:column; gap:0.7rem; margin:1.2rem 0;}
+.flow-step{
+  display:flex; gap:1rem; align-items:flex-start;
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:0.8rem; padding:0.9rem 1.1rem;
+}
+.flow-step .fs-num{
+  font-family:var(--font-h); font-weight:800; color:#fff; background:var(--azul);
+  min-width:1.8rem; height:1.8rem; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:0.82rem; flex-shrink:0;
+}
+.flow-step p{margin:0; font-size:0.87rem;}
+
+/* footer nav dots / scrollbar */
+#main::-webkit-scrollbar, #sidebar::-webkit-scrollbar{width:8px;}
+#main::-webkit-scrollbar-thumb, #sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12); border-radius:8px;}
+
+.foot-note{
+  margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--panel-border);
+  font-size:0.72rem; color:var(--texto-tenue); text-align:center;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  #sidebar{
+    position:fixed; top:0; left:0; bottom:0;
+    transform:translateX(-100%);
+  }
+  #sidebar.open{transform:translateX(0);}
+  #overlay.show{display:block;}
+  #menuToggle{display:flex; align-items:center; justify-content:center;}
+  .content{padding:4.4rem 1.6rem 5rem;}
+  .flip-grid{grid-template-columns:repeat(2,1fr);}
+  .errores-grid{grid-template-columns:1fr;}
+}
+
+@media (max-width:768px){
+  .content{padding:4.4rem 1.2rem 5rem;}
+  h1.h1-title{font-size:2rem;}
+  h2.h-title{font-size:1.5rem;}
+  .flip-grid{grid-template-columns:1fr;}
+  .card-wrapper{height:23rem;}
+  table{-webkit-overflow-scrolling:touch;}
+  .table-container{display:block;}
+}
+
+@media (max-width:390px){
+  h1.h1-title{font-size:1.75rem;}
+  h2.h-title{font-size:1.35rem;}
+  .content{padding-left:1rem; padding-right:1rem;}
+  .card-wrapper{min-height:320px; height:320px;}
+  .chip{font-size:0.72rem;}
+  .flip-grid{grid-template-columns:1fr;}
+  .errores-grid{grid-template-columns:1fr;}
+  body, p, li, td{font-size:0.85rem;}
+}
+</style>
+</head>
+<body>
+
+<button id="menuToggle" onclick="toggleSidebar()" aria-label="Abrir menú">☰</button>
+<div id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+  <aside id="sidebar">
+    <div class="sidebar-logo">
+      <div class="mark">PM</div>
+      <div class="name">PITS<span>MEDICAL</span></div>
+    </div>
+    <div class="sidebar-tag">Tablero de Psicología del Consumidor · Bogotá, Colombia · Ago 2026</div>
+
+    <nav class="navlist" id="navlist">
+      <div class="nav-group-label">Marco</div>
+      <div class="navlink" data-id="intro" onclick="navTo('intro')"><span class="n">00</span>Introducción</div>
+      <div class="navlink" data-id="fundamentos" onclick="navTo('fundamentos')"><span class="n">01</span>Fundamentos</div>
+      <div class="navlink" data-id="funnel" onclick="navTo('funnel')"><span class="n">02</span>Funnel de Contenido</div>
+      <div class="navlink" data-id="perfiles" onclick="navTo('perfiles')"><span class="n">03</span>Perfiles de Cliente</div>
+
+      <div class="nav-group-label">Psicología</div>
+      <div class="navlink" data-id="reiss" onclick="navTo('reiss')"><span class="n">04</span>16 Deseos de Reiss</div>
+      <div class="navlink" data-id="schwartz" onclick="navTo('schwartz')"><span class="n">05</span>Niveles de Schwartz</div>
+      <div class="navlink" data-id="sesgos" onclick="navTo('sesgos')"><span class="n">06</span>Sesgos de Persuasión</div>
+
+      <div class="nav-group-label">Aplicación</div>
+      <div class="navlink" data-id="integracion" onclick="navTo('integracion')"><span class="n">07</span>Integrando Todo</div>
+      <div class="navlink" data-id="herramientas" onclick="navTo('herramientas')"><span class="n">08</span>Herramientas</div>
+      <div class="navlink" data-id="errores" onclick="navTo('errores')"><span class="n">09</span>Errores Comunes</div>
+      <div class="navlink" data-id="conclusion" onclick="navTo('conclusion')"><span class="n">10</span>Conclusión</div>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <div class="content">
+
+      <!-- ============ 00 INTRO ============ -->
+      <section class="block" id="intro">
+        <div class="eyebrow">Introducción</div>
+        <h1 class="h1-title" style="font-family:var(--font-h); font-weight:800; font-size:clamp(1.9rem,4.5vw,2.6rem); letter-spacing:-0.02em; margin-bottom:0.6rem;">Por qué la psicología del consumidor le importa a PITS Medical</h1>
+        <div class="header-hero">
+          <span class="chip">Sector <b>B2B · equipos oftálmicos y de optometría</b></span>
+          <span class="chip">Ubicación <b>Bogotá D.C. · cobertura nacional</b></span>
+          <span class="chip">Trayectoria <b>7 años (fundada 2019)</b></span>
+          <span class="chip">Eslogan <b>"Su tecnología en nuestras manos"</b></span>
+        </div>
+
+        <p>PITS Medical vende bienes de capital médico para oftalmología y optometría —instrumental de diagnóstico y refracción, y el servicio técnico de calibración que lo acompaña— a compradores institucionales: ópticas, IPS, consultorios de optometría, clínicas oftalmológicas y programas universitarios. <i>Nota de alcance: este tablero cubre exclusivamente la línea de oftalmología y optometría; la ingeniería hospitalaria (equipos biomédicos generales) y el laboratorio clínico quedan fuera de este análisis.</i> Es una decisión que nadie toma por impulso: se compara entre 3 y 4 cotizaciones, se evalúa el registro sanitario y se piensa en lo que puede salir mal en una auditoría, no solo en la ficha técnica.</p>
+
+        <p>La propuesta de valor real de PITS —el Plan Habilitación que empaqueta el cumplimiento normativo, el respaldo de METROING S.A.S. en metrología, y una operación multiespecialidad que ningún competidor iguala— no se vende sola. El comprador tiene que entenderla, confiar en ella y sentir que resuelve su ansiedad regulatoria antes de escribir por WhatsApp. Ahí es donde entra la psicología del consumidor: no para manipular una decisión de varios millones de pesos, sino para comunicar con el orden y la evidencia que ese tipo de decisión exige.</p>
+
+        <div class="callout-box gold">
+          <span class="label">Por qué este sector es distinto</span>
+          Todo el segmento especializado en oftalmología y optometría —incluido PITS hasta hoy— oculta el precio. El comprador está forzado a pedir varias cotizaciones, lo que alarga el ciclo de venta y favorece a quien responde primero y con mayor claridad. Ese es el terreno real donde compite este tablero: no contra el gusto del consumidor final, sino contra la ansiedad regulatoria y la opacidad de precio de todo un sector.
+        </div>
+      </section>
+
+      <!-- ============ 01 FUNDAMENTOS ============ -->
+      <section class="block" id="fundamentos">
+        <div class="eyebrow">01 · Marco</div>
+        <h2 class="h-title">Fundamentos</h2>
+        <p>Antes de hablar de deseos, niveles de conciencia o sesgos, hay que entender tres cosas simples: por qué el comportamiento del comprador importa en este negocio, cómo decide realmente, y qué pilares debe respetar todo el contenido que se publique.</p>
+
+        <h3 class="h-sub">Por qué el comportamiento del cliente importa en esta industria</h3>
+        <p>El comprador de PITS no está adquiriendo un aparato: está adquiriendo la certeza de que no va a fallar una auditoría de habilitación, que no se va a quedar sin servicio técnico, y que el gasto no le va a costar más de lo presupuestado. Es una compra de riesgo percibido alto —capital comprometido, cumplimiento regulatorio, continuidad operativa— no una compra emocional de consumo. Por eso el contenido que funciona en este sector no es el que más entusiasma, es el que más reduce la incertidumbre.</p>
+
+        <h3 class="h-sub">Ciclo de decisión específico del cliente de PITS</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Paso</th><th>Qué ocurre</th></tr></thead>
+            <tbody>
+              <tr><td><b>1. Descubrimiento</b></td><td>Búsqueda directa en Google con intención de comparar, referidos del gremio (Fedopto, Vision Expo, Congreso de Fellows de Optometría), o —de forma incipiente— redes sociales.</td></tr>
+              <tr><td><b>2. Cotización múltiple</b></td><td>Como casi todo el sector oculta el precio, el comprador solicita entre 3 y 4 cotizaciones antes de decidir. Esto alarga el ciclo y favorece a quien responde primero y con mayor claridad.</td></tr>
+              <tr><td><b>3. Evaluación</b></td><td>Orden real de los factores de decisión observado en el sector: registro INVIMA vigente → servicio técnico local → disponibilidad de repuestos → capacitación incluida → garantía (1–2 años) → instalación y envío nacional → precio.</td></tr>
+              <tr><td><b>4. Cierre</b></td><td>Usualmente por WhatsApp o contacto comercial directo. La sensibilidad al precio es alta en la óptica independiente y comparativamente baja en clínicas oftalmológicas, donde pesa más el desempeño clínico y el cumplimiento documental.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h-sub">Los 3 pilares que guían el contenido de la marca</h3>
+        <div class="info-card">
+          <p><b style="color:#fff;">1. Cumplimiento como cultura, no como discurso.</b> El Plan Habilitación convierte una obligación anual (Resolución 3100) en un producto con precio y niveles de servicio claros — algo que hoy ningún competidor ofrece.</p>
+          <p><b style="color:#fff;">2. Precisión técnica verificable.</b> Cada calibración, hoja de vida y ajuste de parámetro se documenta junto a METROING S.A.S. Si no quedó por escrito, para PITS no ocurrió.</p>
+          <p style="margin-bottom:0;"><b style="color:#fff;">3. Profundidad en oftalmología y optometría, no solo venta de equipo.</b> Instrumental de diagnóstico y refracción, más el servicio técnico y el cumplimiento que lo acompañan, bajo una misma relación comercial: crecer con un cliente no depende de captar uno nuevo.</p>
+        </div>
+      </section>
+
+      <!-- ============ 02 FUNNEL ============ -->
+      <section class="block" id="funnel">
+        <div class="eyebrow">02 · Marco</div>
+        <h2 class="h-title">Funnel de Contenido: TOFU / MOFU / BOFU</h2>
+        <p>El funnel es simplemente el camino que recorre un comprador desde que apenas nota que tiene un problema, hasta que firma la orden de compra. Cada etapa necesita un tipo de contenido distinto — mostrarle precio y CTA de compra a alguien que ni siquiera sabe qué exige la Resolución 3100 no funciona, igual que mostrarle solo teoría regulatoria a una IPS que ya está lista para cerrar.</p>
+
+        <div class="funnel-wrap">
+          <div class="funnel-block tofu">
+            <div class="funnel-head"><span class="funnel-tag">TOFU</span><h4>Descubrimiento</h4></div>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Qué está pasando:</b> el comprador apenas identifica una necesidad futura o un problema que aún no lo urge — todavía no busca proveedor.</p>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Quiénes son:</b> el inversionista evaluando abrir su primer consultorio de optometría (Persona 10), el dueño de óptica que empieza a notar que se queda atrás en tecnología (Persona 04, fase inicial), la cadena óptica evaluando su próxima sede (Persona 05).</p>
+            <p style="margin-bottom:0;"><b style="color:#fff;">Ejemplos de contenido:</b> carrusel "¿Qué exige realmente la Resolución 3100?", reel de instalación real (no ficha de catálogo), publicación sobre tendencias de salud visual y crecimiento de la demanda de tamizaje.</p>
+          </div>
+          <div class="funnel-block mofu">
+            <div class="funnel-head"><span class="funnel-tag">MOFU</span><h4>Consideración</h4></div>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Qué está pasando:</b> el comprador ya sabe que tiene el problema y está pidiendo las 3–4 cotizaciones típicas del sector para comparar proveedores.</p>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Quiénes son:</b> el optómetra habilitado con miedo a la auditoría (Persona 01), la administradora de IPS multisede (Persona 02), el cirujano que compara proveedores de tecnología OCT/OCTA (Persona 06).</p>
+            <p style="margin-bottom:0;"><b style="color:#fff;">Ejemplos de contenido:</b> caso de instalación con foto real de una IPS atendida, comparación Plan Esencial vs. Plan Integral, contenido técnico-clínico en LinkedIn dirigido a IPS y consultorios de optometría.</p>
+          </div>
+          <div class="funnel-block bofu">
+            <div class="funnel-head"><span class="funnel-tag">BOFU</span><h4>Decisión</h4></div>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Qué está pasando:</b> el comprador ya redujo su lista a uno o dos proveedores y necesita el empujón final —precio claro y disponibilidad— para cerrar.</p>
+            <p style="margin-bottom:0.6rem;"><b style="color:#fff;">Quiénes son:</b> la IPS de tamizaje PBS+60 con urgencia operativa real (Persona 03), el director de programa universitario con presupuesto anual que debe ejecutarse antes del cierre fiscal (Persona 08).</p>
+            <p style="margin-bottom:0;"><b style="color:#fff;">Ejemplos de contenido:</b> precio publicado en instrumental de gama de entrada, CTA directa ("escríbenos por WhatsApp con la palabra HABILITACIÓN"), confirmación de disponibilidad inmediata.</p>
+          </div>
+        </div>
+
+        <h3 class="h-sub">Distribución de contenido por etapa</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Etapa</th><th>% sugerido de la cadencia semanal</th><th>Formato dominante</th></tr></thead>
+            <tbody>
+              <tr><td><b>TOFU</b></td><td>~40%</td><td>Carrusel educativo, reel institucional de instalación</td></tr>
+              <tr><td><b>MOFU</b></td><td>~35%</td><td>Casos de instalación, LinkedIn técnico, comparativas de planes</td></tr>
+              <tr><td><b>BOFU</b></td><td>~25%</td><td>Precio publicado, CTA directa, Stories con disponibilidad</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 03 PERFILES ============ -->
+      <section class="block" id="perfiles">
+        <div class="eyebrow">03 · Marco</div>
+        <h2 class="h-title">Perfiles de Cliente</h2>
+        <p>De los 10 buyer personas mapeados en el documento <i>Buyer Personas PITS Medical 2026</i>, 8 corresponden al alcance de este tablero —exclusivamente oftalmología y optometría, sin ingeniería hospitalaria ni laboratorio clínico—. Estos tres están marcados como prioritarios para los próximos 12 meses: son los segmentos donde el Plan Habilitación y el servicio técnico documentado resuelven el dolor más agudo y recurrente del mercado.</p>
+
+        <div class="persona-card">
+          <div class="p-head"><h4>01 · El Optómetra Habilitado con Miedo a la Auditoría</h4><span class="p-badge">Prioritario</span></div>
+          <div class="p-meta">Optómetra independiente · 32–50 años · Bogotá y ciudades intermedias · Consultorio ya habilitado</div>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Deseo:</b> tranquilidad regulatoria — que la próxima visita de habilitación no lo tome desprevenido.</p>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Miedo:</b> no tiene hojas de vida actualizadas ni trazabilidad de calibración; coordina mantenimiento con 2–3 proveedores distintos sin un solo interlocutor técnico.</p>
+          <p style="margin-bottom:0;"><b style="color:#fff;">Etapa natural del funnel:</b> MOFU — ya sabe que tiene el problema, está evaluando a quién confiarle la solución.</p>
+        </div>
+
+        <div class="persona-card">
+          <div class="p-head"><h4>03 · La IPS de Tamizaje Institucional (Programa PBS +60)</h4><span class="p-badge">Prioritario</span></div>
+          <div class="p-meta">IPS o programa de salud visual de primer nivel · Alto volumen · Compra institucional de equipo de diagnóstico</div>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Deseo:</b> que el equipo de alto uso no falle en medio de una jornada masiva de tamizaje.</p>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Miedo:</b> presupuesto rígido sin margen para sorpresas de costo; debe demostrar ante el regulador que el crecimiento en volumen no comprometió la trazabilidad del equipo.</p>
+          <p style="margin-bottom:0;"><b style="color:#fff;">Etapa natural del funnel:</b> BOFU — la urgencia operativa es real, la decisión debe ser rápida.</p>
+        </div>
+
+        <div class="persona-card">
+          <div class="p-head"><h4>04 · El Dueño de Óptica Familiar con Capital Limitado</h4><span class="p-badge">Prioritario</span></div>
+          <div class="p-meta">Propietario · 35–55 años · 1–2 puntos de venta · Negocio familiar</div>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Deseo:</b> renovar o completar su equipo de diagnóstico sin comprometer todo su flujo de caja.</p>
+          <p style="margin-bottom:0.4rem;"><b style="color:#fff;">Miedo:</b> invertir y quedarse sin repuestos ni soporte; sin capital de contado, hoy solo resuelve comprando usado o en consignación.</p>
+          <p style="margin-bottom:0;"><b style="color:#fff;">Etapa natural del funnel:</b> TOFU→MOFU — recién empieza a comparar, muy sensible al precio publicado.</p>
+        </div>
+
+        <div class="callout-box">
+          <span class="label">Nota de alcance</span>
+          Estos tres son los prioritarios dentro del alcance de oftalmología y optometría; los otros cinco perfiles vigentes para este tablero —la administradora de IPS multisede, la cadena óptica en expansión, el cirujano de alta gama, el director de programa universitario y el inversionista que monta consultorios llave en mano— pueden activarse según la campaña específica. Los perfiles del comité de compras de hospital público y del laboratorio clínico independiente quedan fuera de este análisis por corresponder a las líneas de ingeniería hospitalaria y laboratorio clínico, excluidas en esta etapa.
+        </div>
+      </section>
+
+      <!-- ============ 04 REISS ============ -->
+      <section class="block" id="reiss">
+        <div class="eyebrow">04 · Psicología</div>
+        <h2 class="h-title">Los 16 Deseos Humanos de Reiss</h2>
+        <p>El psicólogo Steven Reiss identificó 16 deseos básicos que motivan el comportamiento humano — desde el orden y la curiosidad hasta el estatus y la tranquilidad. No son exclusivos del consumo personal: también explican por qué un optómetra elige un proveedor y no otro. La tabla siguiente traduce cada deseo a lo que realmente mueve al comprador de PITS, con un ejemplo de copy real y usable, no genérico.</p>
+
+        <div class="table-container">
+          <table>
+            <thead><tr><th>#</th><th>Deseo</th><th>Qué significa en simple</th><th>Aplicación a PITS Medical</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><b>Poder</b></td><td>Sentir control sobre las decisiones propias</td><td>Control sobre cuándo se hace el mantenimiento, sin depender de que un proveedor externo "se acuerde". Copy: <i>"Tú decides cuándo se hace la calibración, no el inspector."</i></td></tr>
+              <tr><td>2</td><td><b>Independencia</b></td><td>No depender de nadie más</td><td>No quedar atado a un solo fabricante si algo falla. Copy: <i>"Servicio técnico multimarca: atendemos tu equipo, sin importar a quién se lo compraste."</i></td></tr>
+              <tr><td>3</td><td><b>Curiosidad</b></td><td>Ganas de entender cómo funciona algo</td><td>Entender qué exige realmente la norma. Copy: carrusel <i>"¿Qué pide realmente la Resolución 3100?"</i></td></tr>
+              <tr><td>4</td><td><b>Aceptación</b></td><td>Evitar el juicio o rechazo de otros</td><td>No quedar mal ante el inspector de habilitación ni ante el Ministerio. Copy: <i>"Los papeles de tu auditoría, listos antes de que la pidan."</i></td></tr>
+              <tr><td>5</td><td><b>Orden</b></td><td>Que todo esté documentado y en su lugar</td><td>Hojas de vida, calibraciones y checklists de METROING como protagonistas visuales. Copy: <i>"Cumplimiento documentado, no prometido."</i></td></tr>
+              <tr><td>6</td><td><b>Ahorro</b></td><td>Cuidar el dinero, no gastar de más</td><td>Eficiencia de capital, precio publicado sin sorpresas. Copy: <i>"Consultorio completo, precio claro."</i></td></tr>
+              <tr><td>7</td><td><b>Honor</b></td><td>Actuar según principios y ser reconocido por ello</td><td>Cumplir la ley y ser un colega serio ante el gremio (Fedopto). Se activa con testimoniales de pares ya atendidos.</td></tr>
+              <tr><td>8</td><td><b>Idealismo</b></td><td>Contribuir a algo más grande que uno mismo</td><td>Aportar al tamizaje visual gratuito para mayores de 60 años (PBS desde 2023) — mejorar la salud visual del país.</td></tr>
+              <tr><td>9</td><td><b>Contacto social</b></td><td>Pertenecer a un grupo y compartir con colegas</td><td>Presencia en gremios y congresos (Fedopto, Vision Expo, Congreso de Fellows). Contenido de LinkedIn como espacio de pares.</td></tr>
+              <tr><td>10</td><td><b>Familia</b></td><td>Proteger lo que sostiene a los suyos</td><td>La óptica independiente es a menudo un negocio familiar: proteger su continuidad es proteger el sustento del hogar. Copy: <i>"Que tu negocio familiar nunca se quede sin soporte."</i></td></tr>
+              <tr><td>11</td><td><b>Estatus</b></td><td>Ser reconocido como referente</td><td>Ser el consultorio o IPS que se muestra como caso de éxito. Copy: caso de instalación destacado en Instagram/LinkedIn.</td></tr>
+              <tr><td>12</td><td><b>Venganza / competitividad</b></td><td>Superar una mala experiencia previa</td><td>Cambiar de un proveedor que no respondió a tiempo. Copy: <i>"Cambia de proveedor sin drama: atendemos tu equipo actual desde el primer día."</i></td></tr>
+              <tr><td>13</td><td><b>Romance / pasión</b></td><td>Disfrute y orgullo por lo que se hace</td><td>Aplicación limitada en este B2B — se traduce en el orgullo profesional del optómetra por un consultorio bien equipado y en regla.</td></tr>
+              <tr><td>14</td><td><b>Comer / conveniencia inmediata</b></td><td>Satisfacción rápida y sin fricción</td><td>Aplicación indirecta: se refleja en la respuesta inmediata por WhatsApp que reduce la espera y la fricción de la cotización.</td></tr>
+              <tr><td>15</td><td><b>Actividad / movimiento</b></td><td>Mantenerse en marcha, sin pausas</td><td>Continuidad operativa: que el consultorio nunca se detenga por un equipo sin mantenimiento. Copy: <i>"Tu consultorio, siempre en marcha."</i></td></tr>
+              <tr><td>16</td><td><b>Tranquilidad</b></td><td>Evitar la ansiedad, sentir paz</td><td>El deseo central de toda la comunicación de marca. Copy: <i>"Ya no me preocupa la visita de habilitación; los papeles están al día."</i></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box success">
+          <span class="label">Ejemplo de combinación de deseos</span>
+          El post ya documentado de PITS —<i>"¿Sabes qué revisa realmente una auditoría de habilitación? Hoja de vida del equipo, mantenimiento documentado y calibración con trazabilidad. Nuestro Plan Habilitación te entrega los tres, listos, un año completo"</i>— combina en una sola pieza tres deseos: <b>Orden</b> (todo documentado), <b>Tranquilidad</b> (evitar la ansiedad de la auditoría) y <b>Aceptación</b> (no quedar mal ante el Ministerio).
+        </div>
+      </section>
+
+      <!-- ============ 05 SCHWARTZ ============ -->
+      <section class="block" id="schwartz">
+        <div class="eyebrow">05 · Psicología</div>
+        <h2 class="h-title">Niveles de Conciencia de Schwartz</h2>
+        <p>Eugene Schwartz explicó que ningún comprador está en el mismo punto: unos ni siquiera saben que tienen un problema, otros ya conocen la solución y solo están decidiendo con quién. El contenido que funciona depende de en qué nivel está la persona que lo lee — mostrarle precio a quien no sabe que tiene un problema es tan inútil como explicarle la Resolución 3100 desde cero a quien ya está listo para comprar.</p>
+
+        <div class="awareness-step">
+          <div class="num">1</div>
+          <div>
+            <div class="state">Inconsciente</div>
+            <h4>No sabe que tiene un problema</h4>
+            <p style="margin-bottom:0;">Dueño de óptica nueva o IPS recién habilitada que no sabe que la Resolución 3100 exige hoja de vida documentada de cada equipo.</p>
+            <div class="eff-content"><b>Contenido efectivo:</b> educación básica y accesible. Carrusel "¿Qué exige realmente la Resolución 3100?" sin mencionar aún a PITS ni el Plan Habilitación.</div>
+          </div>
+        </div>
+
+        <div class="awareness-step">
+          <div class="num">2</div>
+          <div>
+            <div class="state">Consciente del problema</div>
+            <h4>Sabe que tiene que cumplir, no sabe cómo resolverlo</h4>
+            <p style="margin-bottom:0;">Siente la ansiedad de la próxima auditoría de habilitación, pero coordina mantenimiento con 2–3 proveedores sin un plan claro (Persona 01).</p>
+            <div class="eff-content"><b>Contenido efectivo:</b> nombrar el dolor con precisión. Recordatorios de vencimiento de calibración en Stories, publicaciones que describen el escenario de "llegar sin papeles a la auditoría".</div>
+          </div>
+        </div>
+
+        <div class="awareness-step">
+          <div class="num">3</div>
+          <div>
+            <div class="state">Consciente de la solución</div>
+            <h4>Sabe que existen planes de mantenimiento, busca proveedor</h4>
+            <p style="margin-bottom:0;">Ya entiende que necesita un plan de cumplimiento documentado y empieza a comparar entre las 3–4 cotizaciones típicas del sector.</p>
+            <div class="eff-content"><b>Contenido efectivo:</b> explicar qué es el Plan Habilitación y comparar el Plan Esencial contra el Plan Integral, sin presión de cierre todavía.</div>
+          </div>
+        </div>
+
+        <div class="awareness-step">
+          <div class="num">4</div>
+          <div>
+            <div class="state">Consciente del producto</div>
+            <h4>Conoce a PITS y compara contra otros distribuidores</h4>
+            <p style="margin-bottom:0;">Tiene a PITS en su lista corta junto a Grupo Colors, Andrec u otro competidor, y busca la razón para decidirse.</p>
+            <div class="eff-content"><b>Contenido efectivo:</b> casos de instalación con foto real, testimoniales de IPS atendidas, evidencia de la alianza con METROING — diferenciación por hechos, no por adjetivos.</div>
+          </div>
+        </div>
+
+        <div class="awareness-step">
+          <div class="num">5</div>
+          <div>
+            <div class="state">Más consciente</div>
+            <h4>Ya eligió a PITS, solo necesita el empujón final</h4>
+            <p style="margin-bottom:0;">La IPS de tamizaje con equipo a punto de fallar en plena jornada masiva (Persona 03): la urgencia es real y la decisión debe ser rápida.</p>
+            <div class="eff-content"><b>Contenido efectivo:</b> precio publicado en la gama que corresponde, disponibilidad confirmada, CTA directa por WhatsApp.</div>
+          </div>
+        </div>
+
+        <h3 class="h-sub">Tabla de integración: niveles × funnel × deseos dominantes</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Nivel de conciencia</th><th>Etapa de funnel</th><th>Deseos Reiss dominantes</th></tr></thead>
+            <tbody>
+              <tr><td>1. Inconsciente</td><td>TOFU</td><td>Curiosidad, Orden</td></tr>
+              <tr><td>2. Consciente del problema</td><td>TOFU → MOFU</td><td>Tranquilidad, Aceptación</td></tr>
+              <tr><td>3. Consciente de la solución</td><td>MOFU</td><td>Orden, Ahorro, Independencia</td></tr>
+              <tr><td>4. Consciente del producto</td><td>MOFU → BOFU</td><td>Honor, Estatus, Contacto social</td></tr>
+              <tr><td>5. Más consciente</td><td>BOFU</td><td>Tranquilidad, Actividad (continuidad)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 06 SESGOS ============ -->
+      <section class="block" id="sesgos">
+        <div class="eyebrow">06 · Psicología</div>
+        <h2 class="h-title">Sesgos de Persuasión</h2>
+        <p>Los sesgos cognitivos explican atajos mentales reales que todos usamos para decidir más rápido. Aquí se usan para <b style="color:#fff;">facilitar</b> una decisión que el comprador ya necesita tomar — nunca para manipularlo, presionarlo con falsedades o inventar urgencia donde no la hay. Toca cada tarjeta para ver su aplicación real a PITS Medical.</p>
+
+        <div class="callout-box warn">
+          <span class="label">Principio ético</span>
+          PITS Medical no vende miedo a la sanción; vende la tranquilidad de tenerlo todo en orden. La única urgencia legítima en esta comunicación es regulatoria —un vencimiento real de calibración— y se comunica como recordatorio útil, nunca como amenaza comercial ni con frases como "¡última oportunidad!".
+        </div>
+
+        <div class="flip-grid" id="sesgosGrid">
+          <!-- generated by JS -->
+        </div>
+      </section>
+
+      <!-- ============ 07 INTEGRANDO TODO ============ -->
+      <section class="block" id="integracion">
+        <div class="eyebrow">07 · Aplicación</div>
+        <h2 class="h-title">Integrando Todo</h2>
+        <p>Estos son los seis pasos para pasar de "necesito publicar algo" a una pieza de contenido con intención estratégica real, cada vez que el equipo de PITS se sienta a crear contenido.</p>
+
+        <div class="flow-steps">
+          <div class="flow-step"><div class="fs-num">1</div><p><b style="color:#fff;">Identifica el perfil.</b> ¿Cuál de los 10 buyer personas se parece más a quien te está escribiendo, o a quien quieres atraer con esta pieza?</p></div>
+          <div class="flow-step"><div class="fs-num">2</div><p><b style="color:#fff;">Ubica su nivel de conciencia.</b> ¿Ya sabe que tiene el problema? ¿Ya conoce que existe algo como el Plan Habilitación? ¿Ya conoce a PITS específicamente?</p></div>
+          <div class="flow-step"><div class="fs-num">3</div><p><b style="color:#fff;">Ubica su etapa de funnel.</b> ¿Apenas está mirando (TOFU), comparando las 3–4 cotizaciones típicas (MOFU), o listo para cerrar (BOFU)?</p></div>
+          <div class="flow-step"><div class="fs-num">4</div><p><b style="color:#fff;">Identifica sus deseos Reiss dominantes.</b> De la tabla de la sección 04, ¿cuáles aplican realmente a este perfil en este momento?</p></div>
+          <div class="flow-step"><div class="fs-num">5</div><p><b style="color:#fff;">Elige 1–2 sesgos éticos.</b> De la sección 06, ¿cuáles ayudan a decidir más rápido sin presionar ni inventar urgencia?</p></div>
+          <div class="flow-step"><div class="fs-num">6</div><p><b style="color:#fff;">Escribe el copy.</b> Siempre en el tono de PITS: técnico-cercano, claro, seguro y consultivo — nunca con superlativos vacíos ni presión artificial.</p></div>
+        </div>
+
+        <h3 class="h-sub">Ejemplo práctico integrado — Persona 01: el Optómetra Habilitado con Miedo a la Auditoría</h3>
+        <div class="info-card">
+          <p><b style="color:#fff;">Nivel de conciencia:</b> 2 — consciente del problema (sabe que necesita estar en regla, no tiene aún un proveedor único que lo resuelva).</p>
+          <p><b style="color:#fff;">Etapa de funnel:</b> MOFU — está evaluando, todavía no ha elegido proveedor.</p>
+          <p><b style="color:#fff;">Deseos activados:</b> Orden (documentación completa), Tranquilidad (evitar la ansiedad de la auditoría), Aceptación (no quedar mal ante el Ministerio).</p>
+          <p><b style="color:#fff;">Sesgos usados:</b> Autoridad (respaldo técnico de METROING) + Prueba social (caso real de otro consultorio ya atendido) — nunca urgencia artificial.</p>
+          <p style="margin-bottom:0.5rem;"><b style="color:#fff;">Copy paso a paso:</b></p>
+          <div class="eff-content" style="margin-bottom:0.5rem;"><b>Hook:</b> "¿Tu consultorio tiene la hoja de vida de sus equipos lista para la próxima auditoría de habilitación?"</div>
+          <div class="eff-content" style="margin-bottom:0.5rem;"><b>Desarrollo:</b> "Coordinar mantenimiento con dos o tres proveedores distintos es la razón por la que la mayoría de consultorios llega sin papeles completos. El Plan Habilitación de PITS Medical centraliza mantenimiento, calibración con METROING y hoja de vida documentada en un solo proveedor."</div>
+          <div class="eff-content" style="margin-bottom:0.5rem;"><b>Prueba social:</b> foto real de una hoja de vida entregada a un consultorio ya atendido — sin producción excesiva.</div>
+          <div class="eff-content" style="margin-bottom:0;"><b>CTA:</b> "Escríbenos por WhatsApp con la palabra HABILITACIÓN y te contamos qué nivel de servicio necesita tu consultorio."</div>
+        </div>
+      </section>
+
+      <!-- ============ 08 HERRAMIENTAS ============ -->
+      <section class="block" id="herramientas">
+        <div class="eyebrow">08 · Aplicación</div>
+        <h2 class="h-title">Herramientas Prácticas</h2>
+
+        <h3 class="h-sub">Checklist antes de publicar</h3>
+        <ul class="checklist">
+          <li>¿Qué perfil de comprador (de los 10 mapeados) necesita ver esta pieza?</li>
+          <li>¿En qué etapa del funnel está ese perfil hoy — TOFU, MOFU o BOFU?</li>
+          <li>¿Qué dolor real y documentado de ese perfil estoy resolviendo, sin inventarlo?</li>
+          <li>¿Qué deseo Reiss estoy activando, y puedo sostenerlo con evidencia?</li>
+          <li>¿La urgencia que uso es regulatoria real, o es una presión artificial? Si es artificial, no se publica.</li>
+          <li>¿Estoy usando un superlativo sin respaldo ("líder", "el mejor")? Si sí, reemplazarlo por un dato o documento verificable.</li>
+          <li>¿El copy respeta el tono técnico-cercano, claro, seguro y consultivo del manual de marca?</li>
+        </ul>
+
+        <h3 class="h-sub">Plantilla de análisis de audiencia</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Perfil</th><th>Etapa funnel</th><th>Nivel de conciencia</th><th>Dolor principal</th><th>Deseo dominante</th><th>Canal</th></tr></thead>
+            <tbody>
+              <tr><td>[Completar]</td><td>[TOFU / MOFU / BOFU]</td><td>[1–5]</td><td>[Dolor documentado]</td><td>[De la tabla Reiss]</td><td>[IG / LinkedIn / WhatsApp]</td></tr>
+              <tr><td>[Completar]</td><td>[TOFU / MOFU / BOFU]</td><td>[1–5]</td><td>[Dolor documentado]</td><td>[De la tabla Reiss]</td><td>[IG / LinkedIn / WhatsApp]</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h-sub">Estructura de contenido semanal</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Formato</th><th>Frecuencia</th><th>Contenido</th></tr></thead>
+            <tbody>
+              <tr><td><b>Reel</b></td><td>1–2x semana</td><td>Equipo en uso real, instalaciones recientes y visitas técnicas.</td></tr>
+              <tr><td><b>Stories</b></td><td>Varias veces por semana</td><td>Recordatorios de vencimiento de calibración, disponibilidad de instrumental con precio, encuestas rápidas.</td></tr>
+              <tr><td><b>Carrusel educativo</b></td><td>1x semana</td><td>Explicación breve de la Resolución 3100, el proceso de registro INVIMA o qué revisa una auditoría de habilitación.</td></tr>
+              <tr><td><b>Testimonio / caso de instalación</b></td><td>Quincenal</td><td>IPS o consultorios ya atendidos, con foto real del equipo instalado.</td></tr>
+              <tr><td><b>LinkedIn institucional</b></td><td>Semanal, cuenta separada</td><td>Contenido técnico-clínico para IPS, clínicas oftalmológicas y universidades: casos de cumplimiento, alianza con METROING, presencia en gremios.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 09 ERRORES ============ -->
+      <section class="block" id="errores">
+        <div class="eyebrow">09 · Aplicación</div>
+        <h2 class="h-title">Errores Comunes</h2>
+        <p>Estos ocho errores no son genéricos de marketing: son los que el propio benchmarking competitivo del sector oftálmico/optométrico colombiano identifica en PITS y en sus competidores directos.</p>
+
+        <div class="errores-grid">
+          <div class="error-card"><div class="err-num">Error 01</div><h4>Ocultar el precio en toda la gama</h4><p style="font-size:0.85rem; margin-bottom:0;">Todo el segmento especializado —incluido PITS hoy— oculta el precio, forzando al comprador a pedir 3–4 cotizaciones.</p><div class="fix"><b>Solución:</b> publicar precio en instrumental y gama de entrada, como ya hace Coimpormédica.</div></div>
+          <div class="error-card"><div class="err-num">Error 02</div><h4>Superlativos vacíos sin respaldo</h4><p style="font-size:0.85rem; margin-bottom:0;">Palabras como "líder" o "solución total" sin un documento o cifra que las sostenga.</p><div class="fix"><b>Solución:</b> reemplazar el adjetivo por evidencia — un caso, una hoja de vida, un dato verificable.</div></div>
+          <div class="error-card"><div class="err-num">Error 03</div><h4>Foto de catálogo estática</h4><p style="font-size:0.85rem; margin-bottom:0;">Ficha técnica sobre fondo blanco en vez de equipo en uso real.</p><div class="fix"><b>Solución:</b> reel del equipo instalado, en consulta real, replicando el formato que le funciona a Grupo Colors.</div></div>
+          <div class="error-card"><div class="err-num">Error 04</div><h4>Baja cadencia de publicación</h4><p style="font-size:0.85rem; margin-bottom:0;">34 publicaciones en más de 6 años de cuenta de Instagram.</p><div class="fix"><b>Solución:</b> calendario semanal mínimo (sección 08), con al menos un reel y un carrusel por semana.</div></div>
+          <div class="error-card"><div class="err-num">Error 05</div><h4>No comunicar el activo diferencial</h4><p style="font-size:0.85rem; margin-bottom:0;">El servicio técnico y el cumplimiento documentado —lo que PITS ya hace mejor que casi todo el sector— apenas se comunica.</p><div class="fix"><b>Solución:</b> el Plan Habilitación debe ocupar un lugar tan visible como el catálogo de producto.</div></div>
+          <div class="error-card"><div class="err-num">Error 06</div><h4>Urgencia artificial de venta</h4><p style="font-size:0.85rem; margin-bottom:0;">Frases tipo "¡última oportunidad!" que no corresponden a ninguna realidad regulatoria u operativa.</p><div class="fix"><b>Solución:</b> usar solo la urgencia real —un vencimiento de calibración— comunicada como recordatorio útil.</div></div>
+          <div class="error-card"><div class="err-num">Error 07</div><h4>Sin LinkedIn institucional separado</h4><p style="font-size:0.85rem; margin-bottom:0;">El catálogo de Instagram y el contenido técnico para IPS/clínicas oftalmológicas conviven en un solo canal, o el canal profesional no existe.</p><div class="fix"><b>Solución:</b> activar LinkedIn institucional dedicado a IPS, clínicas oftalmológicas y universidades, separado del catálogo.</div></div>
+          <div class="error-card"><div class="err-num">Error 08</div><h4>Sin prueba social visible</h4><p style="font-size:0.85rem; margin-bottom:0;">Formato ausente en todo el sector B2B mapeado: ningún competidor muestra testimoniales de clientes reales.</p><div class="fix"><b>Solución:</b> casos de instalación documentados, con meta mínima de 3 publicados por trimestre.</div></div>
+        </div>
+      </section>
+
+      <!-- ============ CONCLUSIÓN ============ -->
+      <section class="block" id="conclusion">
+        <div class="eyebrow">Conclusión</div>
+        <h2 class="h-title">Principio rector</h2>
+        <div class="callout-box gold">
+          <span class="label">PITS Medical es el Cuidador que sabe</span>
+          El contenido de PITS no vende miedo a la sanción: vende la tranquilidad documentada de tenerlo todo en orden, con la autoridad técnica de quien domina la norma mejor que casi nadie en el sector. Cada pieza —de un reel de Instagram a una propuesta comercial— debe poder verificarse con un documento, una hoja de vida o una calibración real.
+        </div>
+
+        <h3 class="h-sub">Referencias documentales usadas</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Documento</th><th>Contenido usado</th></tr></thead>
+            <tbody>
+              <tr><td>BRANDING DE MARCA PITS MEDICAL</td><td>Logo, tipografía (Montserrat/Poppins), colorimetría (#3776B8, #DC2229, #FFFFFF, #000000) y eslogan oficial.</td></tr>
+              <tr><td>ESTUDIO DE MERCADO — PITS Medical S.A.S. (11-ago-2026)</td><td>Tamaño de mercado, segmentos de cliente, comportamiento del comprador, mapeo competitivo, benchmarking de redes sociales, entorno regulatorio y económico, recomendaciones estratégicas.</td></tr>
+              <tr><td>PERSONALIDAD DE MARCA — Guía de Identidad y Comunicación</td><td>Misión, visión, Plan Habilitación, valores, tono de voz, arquetipos (Cuidador / Sabio), dolores y emociones del público, identidad visual y aplicación en redes.</td></tr>
+              <tr><td>BUYER_PERSONAS_PITS_MEDICAL_2026</td><td>10 buyer personas con dolores mapeados; base de la sección 03 de este tablero.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="foot-note">PITS MEDICAL · Tablero de Psicología del Consumidor · Bogotá, Colombia · Agosto 2026 · Documento vivo — revisar semestralmente.</div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+// ============ SESGOS DATA ============
+var sesgos = [
+  {ico:'👥', t:'Prueba social', back:'Las personas confían más en lo que otros ya probaron que en lo que una marca dice de sí misma.', ejemplos:[
+    {fmt:'Reel Instagram', cp:'"Así quedó la calibración del consultorio de Fontibón esta semana: hoja de vida entregada el mismo día de la instalación."'},
+    {fmt:'Carrusel testimonio', cp:'"Antes coordinaba con tres proveedores distintos. Con el Plan Integral de PITS tengo uno solo y mi auditoría pasó sin observaciones." — Consultorio de optometría, Kennedy.'},
+    {fmt:'Post / caso LinkedIn', cp:'"La IPS Visión Total cerró su ciclo de habilitación con cero observaciones tras un año de Plan Integral. Así fue el proceso, documento por documento."'}
+  ]},
+  {ico:'🎓', t:'Autoridad', back:'Se confía más en quien demuestra dominio técnico verificable que en quien solo lo afirma.', ejemplos:[
+    {fmt:'Post LinkedIn institucional', cp:'"La Resolución 3100 de 2019 exige hojas de vida documentadas. Cada calibración que ejecutamos con METROING S.A.S. queda trazada y lista para auditoría."'},
+    {fmt:'Carrusel educativo', cp:'"Los 5 documentos que revisa el Ministerio en una auditoría de habilitación" — explicado paso a paso por el equipo técnico, con su nombre y cargo visibles.'},
+    {fmt:'WhatsApp primer contacto', cp:'"Antes de cotizar te confirmo: ese equipo es clase de riesgo IIa según el Decreto 4725, así que el registro INVIMA aplica desde el primer día."'}
+  ]},
+  {ico:'⚓', t:'Anclaje', back:'El primer precio o referencia que ve el comprador se convierte en el punto de comparación para todo lo demás.', ejemplos:[
+    {fmt:'Post de catálogo', cp:'"Autorefractómetro desde $X, precio publicado — compáralo antes de pedir tu tercera cotización a otro proveedor."'},
+    {fmt:'Story comparativa', cp:'"Plan Integral: cobertura multimarca + alertas automáticas. Plan Esencial: lo mínimo que exige la Resolución 3100. Compara los dos niveles antes de decidir."'},
+    {fmt:'Post de paquete llave en mano', cp:'"Consultorio completo (unidad de refracción + forópter + lámpara de hendidura + instalación) desde $X — arma tu consultorio sin cotizar pieza por pieza."'}
+  ]},
+  {ico:'⚠️', t:'Aversión a la pérdida', back:'Evitar perder algo que ya se tiene (la habilitación, la operación sin pausas) pesa más que la promesa de ganar algo nuevo.', ejemplos:[
+    {fmt:'Story cuenta regresiva', cp:'"Faltan 30 días para tu próxima calibración. Si no la agendas, tu hoja de vida pierde trazabilidad."'},
+    {fmt:'Post antes / después', cp:'"Antes: sin hoja de vida documentada. Después: carpeta lista para la visita de REPS."'},
+    {fmt:'WhatsApp recordatorio', cp:'"Tu calibración vence este mes. Si se pasa la fecha, el próximo mantenimiento correctivo puede salir más costoso que uno preventivo a tiempo."'}
+  ]},
+  {ico:'🎁', t:'Reciprocidad', back:'Dar valor real primero, sin condición, genera disposición a corresponder después.', ejemplos:[
+    {fmt:'Carrusel educativo', cp:'"¿Qué es una hoja de vida de equipo y por qué te la piden en la auditoría? Te lo explicamos completo, sin pedirte nada a cambio."'},
+    {fmt:'Descargable gratuito', cp:'"Descarga gratis: checklist de los 5 documentos que pide una auditoría de habilitación. Enlace en bio."'},
+    {fmt:'Respuesta en comentarios / DM', cp:'Responder gratis, en comentarios o mensaje directo, cualquier duda técnica sobre clases de riesgo o tiempos de registro INVIMA, sin ofrecer nada a cambio primero.'}
+  ]},
+  {ico:'🔁', t:'Compromiso y consistencia', back:'Un primer paso pequeño y sin presión hace más probable que la persona siga adelante con los siguientes.', ejemplos:[
+    {fmt:'Post con CTA inicial', cp:'"Agenda una revisión gratuita de tu hoja de vida actual — sin compromiso de compra. Así identificamos qué te falta para tu próxima auditoría."'},
+    {fmt:'Recordatorio de calendario', cp:'"Marca tu calendario: la revisión de calibración de tu consultorio cae cada [mes]. Así nunca se te pasa."'},
+    {fmt:'Testimonio de renovación', cp:'"Llevamos tres años con el Plan Habilitación y cada auditoría ha sido un trámite, no un susto." — cliente con renovación consecutiva.'}
+  ]},
+  {ico:'⏳', t:'Urgencia legítima', back:'Un plazo real y verificable —no inventado— motiva a actuar a tiempo, sin necesidad de presión artificial.', ejemplos:[
+    {fmt:'Story cuenta regresiva regulatoria', cp:'"Faltan 30 días para tu próxima calibración anual. Si aún no la agendaste, este es el momento."'},
+    {fmt:'Post de cambio normativo', cp:'"Desde el 2 de junio cambia el proceso de radicación ante la nueva Oficina Virtual INVIMA. Así preparamos tus trámites para no perder tiempo."'},
+    {fmt:'WhatsApp proactivo', cp:'"Vimos que tu próxima visita REPS está cerca. Te escribimos antes de que sea urgente, no cuando ya lo sea."'}
+  ]},
+  {ico:'🧩', t:'Facilidad cognitiva', back:'Lo que se entiende fácil se percibe como más confiable — la jerga sin explicar genera desconfianza, no autoridad.', ejemplos:[
+    {fmt:'Carrusel simplificado', cp:'"La Resolución 3100 en simple: qué exige, quién la revisa y qué pasa si no la cumples. Sin tecnicismos innecesarios."'},
+    {fmt:'Infografía de proceso', cp:'"La 3100 en 3 pasos": hoja de vida, mantenimiento documentado, calibración con trazabilidad.'},
+    {fmt:'Respuesta WhatsApp', cp:'"En palabras simples: necesitas un papel que diga cuándo se revisó tu equipo y quién lo hizo. Eso es la hoja de vida."'}
+  ]},
+  {ico:'🖼️', t:'Encuadre positivo', back:'El mismo hecho se percibe distinto según cómo se presente — PITS elige el encuadre de continuidad, no el de miedo a la sanción.', ejemplos:[
+    {fmt:'Reel reencuadrado', cp:'"No es \'cumplir para no tener problemas\'. Es tu consultorio funcionando sin interrupciones, todos los días del año."'},
+    {fmt:'Story motivacional', cp:'En vez de "no te multen": "tu paz mental, documentada."'},
+    {fmt:'Caso de éxito', cp:'"La IPS Visión Total no habla de la auditoría que evitó fallar. Habla de los pacientes que atendió sin un solo día de equipo detenido."'}
+  ]}
+];
+
+var grid = document.getElementById('sesgosGrid');
+sesgos.forEach(function(s, i){
+  var wrap = document.createElement('div');
+  wrap.className = 'card-wrapper';
+  var examplesHtml = s.ejemplos.map(function(ex){
+    return '<div class="ex-item"><span class="fmt">'+ex.fmt+'</span><span class="cp">'+ex.cp+'</span></div>';
+  }).join('');
+  wrap.innerHTML =
+    '<div class="flip-inner">' +
+      '<div class="card-face card-front">' +
+        '<div class="ico">'+s.ico+'</div>' +
+        '<div class="t">'+s.t+'</div>' +
+        '<div class="hint">Toca para ver 3 ejemplos</div>' +
+      '</div>' +
+      '<div class="card-face card-back">' +
+        '<div class="t">'+s.t+'</div>' +
+        '<p>'+s.back+'</p>' +
+        '<div class="ex-label">3 ejemplos aplicados a PITS Medical</div>' +
+        examplesHtml +
+      '</div>' +
+    '</div>';
+  function toggle(e){ e.preventDefault(); wrap.classList.toggle('is-flipped'); }
+  wrap.addEventListener('click', toggle);
+  wrap.addEventListener('touchstart', toggle, {passive:false});
+  grid.appendChild(wrap);
+});
+
+// ============ SIDEBAR TOGGLE (mobile) ============
+var sidebar = document.getElementById('sidebar');
+var overlay = document.getElementById('overlay');
+function toggleSidebar(){
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+// ============ NAV / SCROLL ============
+var mainEl = document.getElementById('main');
+function navTo(id){
+  var target = document.getElementById(id);
+  if(!target) return;
+  var offset = target.offsetTop;
+  if('scrollBehavior' in document.documentElement.style){
+    mainEl.scrollTo({ top: offset - 24, behavior: 'smooth' });
+  } else {
+    mainEl.scrollTop = offset - 24;
+  }
+  if(window.innerWidth <= 1024){
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+}
+
+// ============ SCROLLSPY (listens on #main, not window) ============
+var sections = Array.prototype.slice.call(document.querySelectorAll('section.block'));
+var navlinks = Array.prototype.slice.call(document.querySelectorAll('.navlink'));
+
+function updateActive(){
+  var scrollPos = mainEl.scrollTop + 80;
+  var current = sections[0] ? sections[0].id : null;
+  for(var i=0; i<sections.length; i++){
+    if(sections[i].offsetTop <= scrollPos){
+      current = sections[i].id;
+    }
+  }
+  navlinks.forEach(function(l){
+    l.classList.toggle('active', l.getAttribute('data-id') === current);
+  });
+}
+mainEl.addEventListener('scroll', updateActive, {passive:true});
+updateActive();
+</script>
+</body>
+</html>
